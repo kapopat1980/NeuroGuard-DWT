@@ -1,0 +1,13 @@
+const fs=require('fs');const {Document,Packer,Paragraph,TextRun,AlignmentType}=require('/opt/npm-tools/node_modules/docx');
+const F='Times New Roman';const p=(t,o={})=>new Paragraph({spacing:{after:o.after??160,line:300},alignment:AlignmentType.LEFT,children:[new TextRun({text:t,font:F,size:22,bold:o.bold})]});
+const L=[
+'[Date]','The Editor-in-Chief','EURASIP Journal on Audio, Speech, and Music Processing','',
+'Subject: Submission of an original research article',
+'Dear Editor,',
+'We submit for your consideration our manuscript entitled “NeuroGuard-DWT: Neural Step-Size Guidance for Spread-Transform Audio Steganography under Perceptual, Channel and Detector Constraints”.',
+'Audio steganography and watermarking must balance imperceptibility, robustness to lossy channels and resistance to steganalysis. Most schemes use one globally tuned embedding strength. We propose a hybrid scheme that embeds bits with keyed spread-transform quantisation index modulation in the wavelet domain and uses a small neural network to select the quantisation step of each frame from an unmodified band, so that no side information is required. The network is trained on targets that combine a channel-aware robustness step, a perceptual local-SNR floor and a cap from a cross-fitted frame-level steganalyser.',
+'We evaluate the method on 30 synthetic clips against five self-implemented baselines under nine attacks, with PESQ, two steganalysers, ablations and paired statistical tests. The guard improves perceptual quality (mean PESQ 3.72 versus 3.48) and slightly lowers detectability, but a fixed-step baseline is more robust to additive noise and MP3 coding. Frame-level diagnostics attribute the gap to receiver-side step mismatches. We report this trade-off, and the negative results for the adversarial term and the neural predictor, openly. All code and result files are made available.',
+'The manuscript is original, is not under consideration elsewhere, and has been approved by both authors. The authors declare no competing interests and no funding. An AI assistant was used to help with code, experiments and drafting, as stated in the manuscript declarations; the authors take full responsibility for the content.',
+'We would be glad to suggest reviewers on request. Thank you for considering our work.',
+'Sincerely,','Dr. Lakhichand Patil, Fergusson College, Pune, Maharashtra, India','Dr. Kalpesh Popat (corresponding author), Faculty of Computer Applications, Marwadi University, Rajkot, Gujarat, India, kapopat@gmail.com'];
+Packer.toBuffer(new Document({sections:[{properties:{page:{size:{width:12240,height:15840},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:L.map(t=>p(t))}]})).then(b=>fs.writeFileSync('Cover_letter.docx',b));

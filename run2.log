@@ -1,0 +1,21 @@
+done LSB-1
+done LSB@30dB
+done DCT-QIM
+done DWT-QIM
+done DWT-SS
+done DWT-STDM (fixed)
+done NG-DWT (proposed)
+done NG-DWT -adv
+done NG-DWT -chan
+done NG-DWT -NN (linear)
+sa LSB-1
+sa LSB@30dB
+sa DCT-QIM
+sa DWT-QIM
+sa DWT-SS
+sa DWT-STDM (fixed)
+sa NG-DWT (proposed)
+sa NG-DWT -adv
+sa NG-DWT -chan
+sa NG-DWT -NN (linear)
+ALL DONE
