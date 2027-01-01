@@ -1,0 +1,13 @@
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+PyWavelets>=1.6
+pandas>=2.2
+matplotlib>=3.8
+pesq>=0.0.4
+pystoi>=0.4
+joblib>=1.3
+soundfile
+tabulate
+torch  # only for scripts/deep_steg.py
+# system tools: ffmpeg with libmp3lame, AAC and libopus; Node.js + npm package "docx" only to rebuild the documents
